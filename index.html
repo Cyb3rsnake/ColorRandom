@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Random Color Generator</title>
+
+  <!-- SEO (important for AdSense later) -->
+  <meta name="description" content="Generate random colors instantly. Click to discover new color inspiration and hex codes.">
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: background 0.4s ease;
+    }
+
+    .box {
+      background: rgba(0,0,0,0.65);
+      padding: 32px;
+      border-radius: 14px;
+      text-align: center;
+      color: white;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    }
+
+    .color {
+      font-size: 28px;
+      margin: 15px 0;
+      letter-spacing: 2px;
+    }
+
+    button {
+      padding: 14px 28px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      background: white;
+      color: black;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="box">
+    <h1>🎨 Random Color</h1>
+    <div class="color" id="hex">#FFFFFF</div>
+    <button onclick="newColor()">Generate</button>
+  </div>
+
+  <script>
+    function newColor() {
+      const color = "#" + Math.floor(Math.random()*16777215)
+        .toString(16).padStart(6,"0");
+      document.body.style.background = color;
+      document.getElementById("hex").innerText = color;
+    }
+    newColor();
+  </script>
+
+</body>
+</html>
